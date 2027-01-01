@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jevon — engineering student, University of Waterloo</title>
+<meta name="description" content="Jevon, a first-year engineering student at the University of Waterloo. Projects in mechanical design, sensors and robotics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,340;9..144,420;9..144,560&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#201c19;          /* near-black warm */
+    --paper:#f6f3ee;        /* warm off-white */
+    --muted:#6f655b;        /* soft brown-grey for secondary text */
+    --line:#ddd5c9;         /* hairline rule */
+    --accent:#b5543a;       /* one accent: warm clay */
+    --measure:44rem;        /* reading column */
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Fraunces",Georgia,"Times New Roman",serif;
+    font-weight:420;
+    font-size:19px;
+    line-height:1.65;
+    font-optical-sizing:auto;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  .wrap{max-width:var(--measure);margin:0 auto;padding:0 2rem}
+  a{color:inherit}
+  a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+
+  /* masthead */
+  header{padding:4.5rem 0 1rem}
+  .mast{display:flex;justify-content:space-between;align-items:baseline;gap:1.5rem;flex-wrap:wrap}
+  .name{font-size:1.15rem;font-weight:560;letter-spacing:.01em;margin:0}
+  nav{display:flex;gap:1.75rem;font-size:1rem;color:var(--muted)}
+  nav a{text-decoration:none}
+  nav a:hover{color:var(--accent)}
+
+  /* hero */
+  .hero{padding:4.5rem 0 1rem}
+  .hero h1{
+    font-size:clamp(2.3rem,6.5vw,3.5rem);
+    font-weight:340;
+    line-height:1.12;
+    letter-spacing:-.01em;
+    margin:0 0 1.4rem;
+    max-width:36rem;
+  }
+  .hero p{color:var(--muted);max-width:30rem;margin:0}
+  .hero .accent{color:var(--accent)}
+
+  section{padding:3.2rem 0}
+  .label{
+    font-size:.82rem;font-weight:560;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--muted);margin:0 0 2.2rem;
+  }
+
+  /* projects: plain rows, divider lines, not cards */
+  .proj{
+    display:grid;grid-template-columns:11rem 1fr;gap:2rem;
+    padding:2.4rem 0;border-top:1px solid var(--line);
+    align-items:start;
+  }
+  .proj:last-of-type{border-bottom:1px solid var(--line)}
+  .proj h3{margin:0 0 .4rem;font-size:1.4rem;font-weight:560;line-height:1.2}
+  .proj .status{font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .proj .status.live{color:var(--accent)}
+  .proj p{margin:.2rem 0 1rem;color:var(--ink)}
+  .proj .mine{color:var(--muted);font-size:.95rem;margin:0}
+  .proj .mine strong{color:var(--ink);font-weight:560}
+  .tools{margin:1rem 0 0;color:var(--muted);font-size:.9rem}
+
+  /* project image — each shown whole at its own aspect ratio on a soft ground;
+     max-width:100% prevents upscaling past natural pixel size */
+  .shot{
+    display:block;max-width:100%;width:auto;height:auto;margin:0 0 .6rem;
+    border:1px solid var(--line);border-radius:3px;
+    background:#efe9e0;
+  }
+  .caption{
+    margin:0 0 .9rem;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--muted);
+  }
+
+  /* contact */
+  .contact{border-top:1px solid var(--line);padding:3.2rem 0 5rem}
+  .contact h2{font-size:clamp(1.8rem,5vw,2.4rem);font-weight:340;margin:0 0 1.2rem;letter-spacing:-.01em}
+  .links{display:flex;gap:2rem;flex-wrap:wrap;color:var(--muted);font-size:1rem}
+  .links a{text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
+  .links a:hover{color:var(--accent);border-color:var(--accent)}
+  .foot{margin-top:3rem;color:var(--muted);font-size:.85rem}
+
+  /* welcome intro — Windows first-boot style greeting, shown once per visit */
+  #welcome{
+    position:fixed;inset:0;z-index:1000;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:.4rem;text-align:center;padding:1.5rem;
+    background:
+      radial-gradient(120% 120% at 50% 40%, #fbf8f3 0%, var(--paper) 55%, #efe7db 100%);
+    opacity:1;
+  }
+  #welcome[hidden]{display:none}
+  #welcome .hello{
+    font-size:clamp(2.6rem,10vw,5rem);font-weight:340;letter-spacing:-.01em;
+    color:var(--ink);margin:0;opacity:0;
+  }
+  #welcome .me{
+    font-size:clamp(1.1rem,4vw,1.6rem);font-weight:420;
+    color:var(--accent);margin:0;opacity:0;
+  }
+  /* run the sequence only when motion is allowed */
+  #welcome.play .hello{animation:wIn .9s ease forwards .25s}
+  #welcome.play .me{animation:wIn .8s ease forwards 1.25s}
+  #welcome.play.leave{animation:wOut .7s ease forwards}
+  @keyframes wIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes wOut{from{opacity:1}to{opacity:0;visibility:hidden}}
+  /* reduced motion: show both lines at once, no movement, brief hold then hide */
+  @media (prefers-reduced-motion:reduce){
+    #welcome.play .hello,#welcome.play .me{animation:none;opacity:1;transform:none}
+    #welcome.play.leave{animation:none;opacity:0;visibility:hidden;transition:opacity .4s ease}
+  }
+
+  /* ── phone ────────────────────────────────────────────────────── */
+  @media (max-width:560px){
+    body{font-size:17px}
+    .wrap{padding:0 1.4rem}
+    header{padding:2.6rem 0 .5rem}
+    .hero{padding:2.6rem 0 .5rem}
+    nav{gap:1.2rem;font-size:.95rem}
+    .proj{grid-template-columns:1fr;gap:.6rem;padding:2rem 0}
+    .proj .shot-col{order:2;margin-top:.8rem}
+    section{padding:2.4rem 0}
+  }
+</style>
+</head>
+<body>
+
+<!-- welcome intro: hidden by default so the page works with JS off; JS reveals and plays it -->
+<div id="welcome" hidden aria-hidden="true">
+  <p class="hello">Hello</p>
+  <p class="me">I'm Jevon</p>
+</div>
+
+<div class="wrap">
+
+  <!-- left column at wide: name, nav, bio; stacks above content at narrow -->
+  <div class="left-col">
+    <header>
+      <div class="mast">
+        <p class="name">Jevon</p>
+        <nav aria-label="Primary">
+          <a href="#about">About</a>
+          <a href="#work">Work</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="hero" id="about">
+      <h1>First-year engineering student at the <span class="accent">University of Waterloo</span>.</h1>
+      <p>I combine CAD, sensors, and code to make hardware react to the world.</p>
+    </div>
+  </div><!-- /.left-col -->
+
+  <!-- right column at wide: projects and contact; full width at narrow -->
+  <div class="right-col">
+    <main>
+      <section id="work">
+        <p class="label">Selected work</p>
+
+        <article class="proj">
+          <div class="shot-col">
+            <img class="shot" src="img/road-runner.jpg" alt="Road Runner conveyor toy: a black belt on a wooden frame with a small green car, LEGO parts in a tray behind." width="469" height="562" loading="lazy">
+            <p class="status live">Finished</p>
+          </div>
+          <div>
+            <h3>Road Runner</h3>
+            <p>A two-player tabletop obstacle toy: a 12&nbsp;V DC motor drives a belt, and players race pieces past obstacles that change every round. Built with a six-person ME&nbsp;100 team.</p>
+            <p class="mine"><strong>My part:</strong> obstacle randomization, obstacle design, and an IR-sensor stop that halted the belt reliably — validated at 95.8% across 24 trials.</p>
+            <p class="tools">SolidWorks · 3D printing · hand calculations · sensor integration</p>
+          </div>
+        </article>
+
+        <article class="proj">
+          <div class="shot-col">
+            <!-- robot-hand.jpg is 287×216 px; .shot keeps it inside the column, never upscaled -->
+            <img class="shot" src="img/robot-hand.jpg" alt="CAD render of a tendon-driven robot finger module with servos mounted on a vertical plate." width="287" height="216" loading="lazy">
+            <p class="status">In progress</p>
+          </div>
+          <div>
+            <h3>Robot finger module</h3>
+            <p>A single tendon-driven finger built from printed phalanx parts, a step toward a full articulated hand. Currently working through the CAD of each joint.</p>
+            <p class="links"><a href="https://github.com/jev-w/roboarm">GitHub</a></p>
+          </div>
+        </article>
+
+        <article class="proj">
+          <div class="shot-col">
+            <img class="shot" src="img/camera-drone.jpg" alt="CAD concept render of a carbon-frame quadcopter with orange arms, four propellers, a control board and a blue battery." width="1200" height="800" loading="lazy">
+            <p class="caption">Concept render</p>
+            <p class="status">In progress</p>
+          </div>
+          <div>
+            <h3>Camera drone</h3>
+            <p>A small carbon-frame quad I am designing around a camera payload, taking the frame through CAD and stress checks before building.</p>
+          </div>
+        </article>
+
+        <article class="proj">
+          <div class="shot-col">
+            <img class="shot" src="img/balancing-robot.jpg" alt="CAD concept render of a two-wheel self-balancing robot with a battery pack and control board on a white chassis." width="1200" height="675" loading="lazy">
+            <p class="caption">Concept render</p>
+            <p class="status">In progress</p>
+          </div>
+          <div>
+            <h3>Self-balancing robot</h3>
+            <p>A two-wheel robot that holds itself upright with a motor-and-sensor control loop. Working on the chassis layout and the balance tuning.</p>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="contact" id="contact">
+      <h2>Say hello.</h2>
+      <div class="links">
+        <a href="mailto:j75wen@uwaterloo.ca">j75wen@uwaterloo.ca</a>
+        <a href="https://linkedin.com/in/jevon-wen/">LinkedIn</a>
+        <a href="https://github.com/jev-w">GitHub</a>
+        <a href="resume.pdf">Resume (PDF)</a>
+      </div>
+      <p class="foot">Waterloo, Ontario</p>
+    </footer>
+  </div><!-- /.right-col -->
+
+</div>
+
+<script>
+(function(){
+  var el = document.getElementById('welcome');
+  if(!el) return;
+  // show only once per visit (per tab session)
+  try{
+    if(sessionStorage.getItem('seenWelcome')){ return; }
+    sessionStorage.setItem('seenWelcome','1');
+  }catch(e){ /* storage blocked: still show once this load */ }
+
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  el.hidden = false;
+  // force reflow so the animation runs after unhide
+  void el.offsetWidth;
+  el.classList.add('play');
+
+  // full motion: leave after both lines have shown; reduced motion: short hold
+  var holdMs = reduce ? 1100 : 2400;
+  setTimeout(function(){ el.classList.add('leave'); }, holdMs);
+  el.addEventListener('animationend', function(ev){
+    if(ev.animationName === 'wOut'){ el.remove(); }
+  });
+  // reduced-motion path uses a transition, not the wOut animation
+  el.addEventListener('transitionend', function(){
+    if(el.classList.contains('leave')){ el.remove(); }
+  });
+  // safety net in case neither event fires
+  setTimeout(function(){ if(el.parentNode) el.remove(); }, holdMs + 1500);
+})();
+</script>
+
+</body>
+</html>
